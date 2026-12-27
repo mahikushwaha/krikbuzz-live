@@ -29,6 +29,9 @@ dialog{width:min(380px,92vw);border:0;border-radius:18px;padding:22px}dialog::ba
 #leaders li{display:flex;gap:10px}#leaders li:nth-child(1)::before{content:"🥇"}#leaders li:nth-child(2)::before{content:"🥈"}#leaders li:nth-child(3)::before{content:"🥉"}
 #chat li{display:flex;gap:8px;align-items:center;border:0}#chat i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#1668e3;color:#fff;font-style:normal;font-weight:700}#chat span{background:#e9f1ff;border-radius:12px;padding:6px 10px;overflow-wrap:anywhere}
 #summary{white-space:pre-line}
+main>[data-tab]{max-width:900px;margin-inline:auto}#chatbox ul{max-height:60vh;min-height:240px}#chat li.mine{flex-direction:row-reverse}#chat li.mine span{background:#1668e3;color:#fff}
+.pads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pads button{min-height:70px;font-size:1.5rem}#gscore{font-size:3rem;font-weight:800}
+#tabs{overflow-x:auto}#tabs button{min-width:74px}
 </style></head><body>
 <aside id="side"><div class="brand">Krikbuzz<span>Live</span></div><nav id="menu" aria-label="Sections"></nav></aside>
 <div id="page"><header id="top"><button class="ghost" id="help">How it works</button><button class="ghost" id="share">Share score</button><button class="ghost" id="alerts">Wicket alerts</button><button class="ghost" id="install" hidden>Install app</button><button id="login" class="ghost">Log in</button><button id="register" class="gold">Register</button></header>
@@ -163,4 +166,26 @@ const summaryDraw=draw;
 draw=function(){summaryDraw();const bat=snap.card.batting[0],bowl=snap.card.bowling[0],w=[...snap.balls].reverse().find(x=>x.wicket);
   $('summary').textContent=[$('summary').textContent,bat&&`👑 Top scorer: ${bat.name} ${bat.runs} (${bat.balls})`,bowl&&`🔴 Best bowler: ${bowl.name} ${bowl.wickets}/${bowl.runs}`,w&&`⭐ Last wicket: ${w.batter}, over ${w.over-1}.${w.ball}`].filter(Boolean).join('\n')};
 draw();
+</script><script>
+// one page per menu item: each block becomes its own view
+const main=document.querySelector('main'),home=$('home');
+const arena=el('section','','card');arena.dataset.tab='games';
+arena.innerHTML='<h2>Hand cricket 🏏</h2><p>Pick a number. If the computer picks the same one, you are out. Otherwise you score it.</p><div id="gscore">0</div><p id="gsay" aria-live="polite">Your turn to bat.</p><div class="pads"></div>';
+const view=(node,name)=>{node.dataset.tab=name;main.append(node)};
+view($('board-card'),'home');view($('over').closest('section'),'home');view($('latest').closest('section'),'home');view($('summary').closest('section'),'home');
+view($('predict'),'play');view($('boardbox'),'board');view($('chatbox'),'chat');view($('askbox'),'ask');view($('feed').closest('section'),'score');
+home.remove();main.append(arena);
+tab=function(k){const v=k==='live'?'home':k;all('main>[data-tab]').forEach(x=>x.hidden=x.dataset.tab!==v);all('#menu [data-go],#tabs [data-go]').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+['menu','tabs'].forEach(id=>{const b=el('button','Games');b.dataset.go='games';$(id).append(b)});
+all('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;tab(k);scrollTo(0,0);if(k==='world')run(loadWorld);if(k==='board')run(leaders)});
+let runs=0,best=store.get('best')||0;
+for(let n=1;n<=6;n++){const b=el('button',n);b.onclick=()=>{const c=1+Math.floor(Math.random()*6);
+  if(c===n){best=Math.max(best,runs);store.set('best',best);$('gsay').textContent=`Out! Computer picked ${c}. You made ${runs}. Best: ${best}. Play again.`;runs=0}
+  else{runs+=n;$('gsay').textContent=`Computer picked ${c}. You scored ${n}.`}
+  $('gscore').textContent=runs};arena.querySelector('.pads').append(b)}
+// your own chat messages sit on the right
+const mine=()=>{let me='';try{me=JSON.parse(atob(token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).name}catch{}
+  all('#chat li').forEach(li=>li.classList.toggle('mine',!!me&&!!li.querySelector('span')?.textContent.startsWith(me+': ')))};
+new MutationObserver(()=>setTimeout(mine)).observe($('chat'),{childList:true});mine();
+tab('live');
 </script></body></html>
