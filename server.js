@@ -57,6 +57,8 @@ const notify = async ball => {
       body: `${ball.score.team} ${ball.score.runs}/${ball.score.wickets} (${ball.score.overs})` }), { TTL: 60 })
       .catch(e => [404, 410].includes(e.statusCode) && q('DELETE FROM subs WHERE endpoint=$1', [sub.endpoint]));
 };
+const KEEP = 5000;                      // replay window (about 3.5 hours), so memory and storage stay bounded
+await q('DELETE FROM balls WHERE seq <= (SELECT max(seq) FROM balls) - $1', [KEEP]);
 const rows = await q('SELECT data, state FROM balls ORDER BY seq');
 const log = rows.map(r => r.data);      // in-memory replay buffer, mirrors the DB
 const fresh = (game, innings, target = null) =>
@@ -68,7 +70,7 @@ const send = msg => { const m = JSON.stringify(msg); for (const c of clients) if
 // ---------- G1: with REDIS_URL, one leader bowls and every instance fans out ----------
 const ID = crypto.randomUUID();
 const redis = process.env.REDIS_URL ? new Redis(process.env.REDIS_URL) : null;
-const add = (ball, state) => { log.push(ball); S = state; started = ball.over; send(ball); };
+const add = (ball, state) => { log.push(ball); if (log.length > KEEP) log.shift(); S = state; started = ball.over; send(ball); };
 async function sync() {                 // fetch anything this instance missed, in order
   for (const r of await q('SELECT data, state FROM balls WHERE seq>$1 ORDER BY seq', [log.at(-1)?.seq ?? 0])) add(r.data, r.state);
 }
@@ -152,6 +154,7 @@ async function bowlBall() {
   ball.commentary = `${bowler} to ${batter}: ${wicket ? 'OUT!' : extra === 'wd' ? 'wide' : extra === 'nb' ? 'no ball' : off === 4 ? 'FOUR!' : off === 6 ? 'SIX!' : off ? `${off} run(s)` : 'no run'}`;
   await q('INSERT INTO balls VALUES($1,$2,$3)', [ball.seq, ball, T]);
   emit(ball, T);
+  if (ball.seq % 200 === 0) q('DELETE FROM balls WHERE seq <= $1', [ball.seq - KEEP]).catch(console.warn);
   if (wicket) notify(ball).catch(console.warn);
   pending.push(ball);
   if (overEnd || T.done) await settle(T.game, T.innings, over, bucketOf(overRuns));
@@ -191,12 +194,16 @@ async function summarise(last) {
 let queue = Promise.resolve();          // one ball at a time (timer and admin share it)
 const tick = () => (queue = queue.then(bowlBall).catch(e => console.error(e)));
 (async function loop() {
-  try { if (await lead()) await tick(); } catch (e) { console.error(e); }
+  // single instance: rest when unwatched, so the free database can sleep until someone returns
+  const watched = redis || clients.size || Date.now() - lastVisit < 600000;
+  try { if (watched && await lead()) await tick(); } catch (e) { console.error(e); }
   setTimeout(loop, 2500);
 })();
 
 // ---------- API ----------
+let lastVisit = Date.now();
 const app = express();
+app.use((req, res, next) => { if (req.path.startsWith('/api/') && req.path !== '/api/health') lastVisit = Date.now(); next(); });
 app.use(express.json({ limit: '10kb' }), express.static('public'));
 const fail = (res, code, error) => res.status(code).json({ error });
 const session = u => ({ token: jwt.sign({ id: u.id, name: u.name, role: u.role }, JWT_SECRET, { expiresIn: '7d' }),
@@ -315,6 +322,28 @@ app.get('/api/world', async (req, res) => {
     } catch (e) { console.warn('cricket API', e.message); }
   }
   world.updated ? res.json({ matches: world.matches, updated: world.updated }) : fail(res, 502, 'Could not load real matches. Try again later.');
+});
+// one real match with players. Only listed ids, cached 30 min and capped, to protect the daily quota
+const cards = new Map(); let used = { day: '', n: 0 };
+app.get('/api/world/:match', async (req, res) => {
+  const match = world.matches.find(m => m.id === req.params.match);
+  if (!match) return fail(res, 404, 'Match not in the current list');
+  let hit = cards.get(match.id);
+  if (!hit || Date.now() - hit.at > 30 * 60000) {
+    const day = new Date().toISOString().slice(0, 10);
+    if (used.day !== day) used = { day, n: 0 };
+    if (used.n >= 40) return res.json({ match, scorecard: hit?.scorecard ?? [] });
+    used.n++;
+    hit = { at: Date.now(), scorecard: hit?.scorecard ?? [] };
+    cards.set(match.id, hit);
+    try {
+      const r = await fetch(`https://api.cricapi.com/v1/match_scorecard?apikey=${process.env.CRICKET_API_KEY}&id=${encodeURIComponent(match.id)}`,
+        { signal: AbortSignal.timeout(6000) }).then(r => r.json());
+      if (r.status === 'success') hit.scorecard = r.data?.scorecard ?? [];
+      else console.warn('cricket scorecard', r.reason);
+    } catch (e) { console.warn('cricket scorecard', e.message); }
+  }
+  res.json({ match, scorecard: hit.scorecard });
 });
 app.use((err, req, res, next) => { console.error(err); fail(res, err.status || 500, 'Something went wrong'); });
 
