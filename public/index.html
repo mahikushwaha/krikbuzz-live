@@ -32,6 +32,15 @@ dialog{width:min(380px,92vw);border:0;border-radius:18px;padding:22px}dialog::ba
 main>[data-tab]{max-width:900px;margin-inline:auto}#chatbox ul{max-height:60vh;min-height:240px}#chat li.mine{flex-direction:row-reverse}#chat li.mine span{background:#1668e3;color:#fff}
 .pads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.pads button{min-height:70px;font-size:1.5rem}#gscore{font-size:3rem;font-weight:800}
 #tabs{overflow-x:auto}#tabs button{min-width:74px}
+/* night match theme */
+body{background:#070f2b;color:#eef3ff;color-scheme:dark}.card,dialog{background:linear-gradient(160deg,#12204a,#0c1736);color:#eef3ff;border:1px solid #2a3f7d;box-shadow:0 8px 24px #0006}
+.ghost,input,[data-b]{background:#0b1638;color:#eef3ff;border-color:#2f4585}li,td,th{border-color:#25376d}#latest,#chat span,#leaders li:first-child{background:#1a2b5e}#leaders li:first-child{background:#4a3a12}
+#over b{background:#26408a;color:#fff}#over .four{background:#178a4a}#over .six{background:#8b3fd1}#over .W{background:#d9303e;color:#fff}li.out{color:#ff9aa4}#tip{color:#101a36}#tip .ghost{background:#fff;color:#101a36}
+#side{background:linear-gradient(#0a1a4a,#050c24);border-right:1px solid #2a3f7d}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.tiles div{background:#0a1536;border:1px solid #2a3f7d;border-radius:12px;padding:10px}.tiles small{display:block;color:#a7b5da}
+#chart{display:flex;align-items:flex-end;gap:6px;height:150px}#chart div{flex:1;background:linear-gradient(#ffc62e,#e87b12);border-radius:6px 6px 0 0;text-align:center;color:#141c33;font-weight:700;min-height:20px}
+#bar{position:relative;height:30px;border-radius:15px;margin:12px 0;background:linear-gradient(90deg,#d9303e 0 20%,#e8a20c 20% 40%,#178a4a 40% 60%,#e8a20c 60% 80%,#d9303e 80%)}#dot{position:absolute;top:-4px;width:8px;height:38px;background:#fff;border-radius:4px}
+img.photo{display:block;width:100%;height:240px;object-fit:cover;padding:0}
 </style></head><body>
 <aside id="side"><div class="brand">Krikbuzz<span>Live</span></div><nav id="menu" aria-label="Sections"></nav></aside>
 <div id="page"><header id="top"><button class="ghost" id="help">How it works</button><button class="ghost" id="share">Share score</button><button class="ghost" id="alerts">Wicket alerts</button><button class="ghost" id="install" hidden>Install app</button><button id="login" class="ghost">Log in</button><button id="register" class="gold">Register</button></header>
@@ -188,4 +197,34 @@ const mine=()=>{let me='';try{me=JSON.parse(atob(token.split('.')[1].replace(/-/
   all('#chat li').forEach(li=>li.classList.toggle('mine',!!me&&!!li.querySelector('span')?.textContent.startsWith(me+': ')))};
 new MutationObserver(()=>setTimeout(mine)).observe($('chat'),{childList:true});mine();
 tab('live');
+</script><script>
+const card=(html)=>{const x=el('section','','card');x.innerHTML=html;return x};
+// home: stat tiles and runs per over, built only from stored data
+const chartBox=card('<h2>Runs in recent overs</h2><div id="chart"></div>');chartBox.dataset.tab='home';main.append(chartBox);
+const tiles=el('div','','tiles');$('summary').before(tiles);
+const darkDraw=draw;
+draw=function(){darkDraw();const bat=snap.card.batting[0],bowl=snap.card.bowling[0],b=snap.balls.at(-1);if(!b)return;
+  const w=[...snap.balls].reverse().find(x=>x.wicket);$('summary').textContent=`Monsoon XI: ${$('s1').textContent}. Desert XI: ${$('s2').textContent}.`;
+  tiles.replaceChildren(...[['👑 Top scorer',bat&&`${bat.name} ${bat.runs} (${bat.balls})`],['🔴 Best bowler',bowl&&`${bowl.name} ${bowl.wickets}/${bowl.runs}`],['⭐ Last wicket',w&&w.batter]].map(([k,v])=>{const d=el('div');d.append(el('small',k),el('strong',v||'–'));return d}));
+  const per={};snap.balls.filter(x=>x.game===b.game&&x.innings===b.innings).forEach(x=>per[x.over]=(per[x.over]||0)+x.runs);
+  let overs=Object.entries(per);if(overs.length>1&&overs[0][0]!=='1')overs=overs.slice(1);const max=Math.max(...overs.map(o=>o[1]),1);
+  $('chart').replaceChildren(...overs.map(([o,r])=>{const d=el('div',r);d.style.height=r/max*100+'%';d.title=`Over ${o}: ${r} runs`;return d}))};
+draw();tab('live');
+// game 2: time your shot
+const shot=card('<h2>Hit the six 🎯</h2><p>Tap Hit when the white marker is in the green.</p><div id="bar"><div id="dot"></div></div><button id="hit">Hit</button><p id="hsay" aria-live="polite">6 balls. Go!</p>');
+let pos=0,dir=1,balls=0,total=0;
+setInterval(()=>{if(shot.hidden)return;pos+=dir*2.5;if(pos>=98||pos<=0)dir=-dir;$('dot').style.left=pos+'%'},20);
+// game 3: quiz
+const QUIZ=[['How many balls are in an over?',['4','6','8'],1],['How many players does a team field?',['10','11','12'],1],['A ball crosses the boundary without bouncing. Runs?',['4','5','6'],2],['How long is a cricket pitch?',['18 yards','20 yards','22 yards'],2],['What does LBW stand for?',['Leg before wicket','Long ball wide','Left batter wins'],0]];
+const quiz=card('<h2>Cricket quiz 🧠</h2><p id="q"></p><div class="pads" id="opts"></div><p id="qsay" aria-live="polite"></p>');
+for(const x of [shot,quiz]){x.dataset.tab='games';x.hidden=true;main.append(x)}
+$('hit').onclick=()=>{const off=Math.abs(pos+1-50),r=off<10?6:off<30?2:0;total+=r;balls++;
+  $('hsay').textContent=`${r===6?'SIX!':r?'2 runs':'Missed'}. ${total} runs from ${balls} balls.`;if(balls===6){$('hsay').textContent+=' Over finished, tap Hit to play again.';balls=total=0}};
+let qi=0,right=0;
+function ask(){const [q,opts,a]=QUIZ[qi];$('q').textContent=q;$('opts').replaceChildren(...opts.map((o,i)=>{const b=el('button',o);b.onclick=()=>{if(i===a)right++;$('qsay').textContent=(i===a?'Correct!':'Answer: '+opts[a])+` Score ${right}/${qi+1}`;if(++qi===QUIZ.length){qi=0;right=0}ask()};return b}))}
+ask();
+</script><script>
+// photos from the public folder; a missing file simply shows nothing
+[['home','banner.jpg','Batter playing a shot'],['games','games.jpg','Cricket bat and ball'],['world','matches.jpg','Cricket stadium']].forEach(([page,src,alt])=>{
+  const i=el('img','','photo card');i.alt=alt;i.dataset.tab=page;i.hidden=page!=='home';i.onerror=()=>i.remove();i.src=src;main.append(i)});
 </script></body></html>
