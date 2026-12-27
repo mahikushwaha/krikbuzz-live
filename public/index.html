@@ -26,6 +26,9 @@ dialog{width:min(380px,92vw);border:0;border-radius:18px;padding:22px}dialog::ba
 #tabs{display:none}
 @media(max-width:999px){#home{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:759px){#side{display:none}#page{margin:0;padding:10px 10px 86px}#tabs{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;background:#0a1a44;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}#tabs button{flex:1;padding:4px 0;font-size:.75rem;text-align:center}}
+#leaders li{display:flex;gap:10px}#leaders li:nth-child(1)::before{content:"🥇"}#leaders li:nth-child(2)::before{content:"🥈"}#leaders li:nth-child(3)::before{content:"🥉"}
+#chat li{display:flex;gap:8px;align-items:center;border:0}#chat i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#1668e3;color:#fff;font-style:normal;font-weight:700}#chat span{background:#e9f1ff;border-radius:12px;padding:6px 10px;overflow-wrap:anywhere}
+#summary{white-space:pre-line}
 </style></head><body>
 <aside id="side"><div class="brand">Krikbuzz<span>Live</span></div><nav id="menu" aria-label="Sections"></nav></aside>
 <div id="page"><header id="top"><button class="ghost" id="help">How it works</button><button class="ghost" id="share">Share score</button><button class="ghost" id="alerts">Wicket alerts</button><button class="ghost" id="install" hidden>Install app</button><button id="login" class="ghost">Log in</button><button id="register" class="gold">Register</button></header>
@@ -151,4 +154,13 @@ draw=function(){dashDraw();const b=snap.balls.at(-1);if(!b)return;const s=b.scor
   const one=b.innings===1?now:String(s.target-1),two=b.innings===2?now:'Yet to bat';
   $('s1').textContent=one;$('s2').textContent=two;$('latest').textContent=`${b.over-1}.${b.ball}  ${b.commentary}`;
   $('summary').textContent=`Monsoon XI: ${one}. Desert XI: ${two}.`;};draw();
+</script><script>
+// chat bubbles with an initial for each fan (text only, so no HTML injection)
+function bubble(li){if(li.querySelector('span'))return;const [name,...rest]=li.textContent.split(': ');li.replaceChildren(el('i',name[0]?.toUpperCase()),el('span',name+': '+rest.join(': ')))}
+new MutationObserver(()=>all('#chat li').forEach(bubble)).observe($('chat'),{childList:true});all('#chat li').forEach(bubble);
+// summary: every figure comes from the stored scorecard
+const summaryDraw=draw;
+draw=function(){summaryDraw();const bat=snap.card.batting[0],bowl=snap.card.bowling[0],w=[...snap.balls].reverse().find(x=>x.wicket);
+  $('summary').textContent=[$('summary').textContent,bat&&`👑 Top scorer: ${bat.name} ${bat.runs} (${bat.balls})`,bowl&&`🔴 Best bowler: ${bowl.name} ${bowl.wickets}/${bowl.runs}`,w&&`⭐ Last wicket: ${w.batter}, over ${w.over-1}.${w.ball}`].filter(Boolean).join('\n')};
+draw();
 </script></body></html>
