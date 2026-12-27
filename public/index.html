@@ -1,139 +1,153 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Krikbuzz Live</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <style>
-:root{color-scheme:light dark;--bg:#f2f5f3;--card:#fff;--ink:#12241c;--mute:#5d7067;--line:#dde6e1;--pitch:#0b5137;--ball:#b3232f;--gold:#f2b705}
-@media(prefers-color-scheme:dark){:root{--bg:#08130e;--card:#11211a;--ink:#e9f2ed;--mute:#9db0a6;--line:#244035}}
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap');
+:root{color-scheme:dark;--bg:#060f26;--card:#0e1b3d;--line:#22356b;--ink:#eef3ff;--mute:#a7b5da;--blue:#1668e3;--gold:#ffc62e;--red:#d9303e}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0 auto;max-width:760px;padding:0 14px 96px;font:16px/1.5 system-ui;background:var(--bg);color:var(--ink)}
-header{background:linear-gradient(160deg,#0e6445,#073524);color:#fff;margin:12px 0;padding:18px 20px;border-radius:20px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.row button{background:#fff1;border:1px solid #fff4;min-height:36px;padding:4px 10px;font-size:.85rem}
-#score{font:800 3.6rem/1.1 system-ui;font-variant-numeric:tabular-nums}
-#over{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}#over b{min-width:32px;height:32px;border-radius:16px;display:grid;place-items:center;background:#fff2;font-size:.85rem}
-#over b.W{background:var(--ball)}#over b.big{background:var(--gold);color:#000}
-meter{width:100%;height:14px}
-section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}h2{font-size:1.1rem;margin:0 0 12px}p{color:var(--mute)}
-input,button{font:inherit;min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-button{background:var(--pitch);color:#fff;border-color:var(--pitch);cursor:pointer}
-form{display:flex;gap:8px;flex-wrap:wrap}input{flex:1;min-width:150px}ul{list-style:none;margin:0;padding:0;max-height:60vh;overflow:auto}
-li{padding:11px 2px;border-bottom:1px solid var(--line)}.out{color:var(--ball);font-weight:700}
-table{width:100%;border-collapse:collapse;margin-bottom:18px}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:2;display:flex;gap:2px;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-nav button{flex:1;background:none;border:0;color:var(--mute);padding:4px 0;font-size:.8rem}nav button[aria-current]{background:var(--pitch);color:#fff}
-@media(min-width:760px){nav{position:sticky;top:8px;border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:12px}nav button{font-size:.95rem}body{padding-bottom:24px}}
-#msg{position:fixed;bottom:80px;left:14px;right:14px;z-index:3;background:#000e;color:#fff;padding:12px;border-radius:10px;text-align:center}
-dialog{max-width:380px;border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#000a}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
+h1,h2,.brand,#score{font-family:'Barlow Condensed',system-ui,sans-serif;line-height:1.05;margin:0}h2{font-size:1.6rem;margin-bottom:14px}
+button,input{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);padding:8px 16px;color:var(--ink);background:#09142f}
+button{cursor:pointer;background:var(--blue);border-color:var(--blue);font-weight:600}.gold{background:var(--gold);border-color:var(--gold);color:#141c33}.ghost{background:none;border-color:#ffffff55}
 :focus-visible{outline:3px solid var(--gold)}
-
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3CradialGradient id='l'%3E%3Cstop offset='0' stop-color='white' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='white' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='400' height='800' fill='%23061a2b'/%3E%3Ccircle cx='20' cy='40' r='150' fill='url(%23l)'/%3E%3Ccircle cx='380' cy='40' r='150' fill='url(%23l)'/%3E%3Cellipse cx='200' cy='520' rx='330' ry='380' fill='%2314663a'/%3E%3Cellipse cx='200' cy='520' rx='250' ry='290' fill='%231b7a45'/%3E%3Cellipse cx='200' cy='520' rx='170' ry='200' fill='%2314663a'/%3E%3Cellipse cx='200' cy='520' rx='305' ry='355' fill='none' stroke='white' stroke-width='3' opacity='.6'/%3E%3Crect x='172' y='420' width='56' height='200' fill='%23c9a46a'/%3E%3Cpath d='M160 448h80M160 592h80M190 430v18M200 430v18M210 430v18M190 592v18M200 592v18M210 592v18' stroke='white' stroke-width='3'/%3E%3C/svg%3E") center/cover}
-section{box-shadow:0 8px 24px #0005}header{border:1px solid #fff3}
-</style>
-<header><div class="row"><strong>Krikbuzz Live</strong><span><button id="help">How to use</button> <button id="share">Share score</button> <button id="alerts">Wicket alerts</button> <button id="install" hidden>Install app</button> <button id="account">Log in</button></span></div>
-<div id="team">Demo match</div><div id="score">–</div><div id="meta">Connecting…</div><div id="over" aria-label="This over"></div><div id="insight"></div><meter id="chance" min="0" max="100" aria-label="Chance of the chasing team winning" hidden></meter><small id="net" role="status"></small></header>
-<p id="msg" role="alert" hidden></p>
-<section id="authbox" hidden><h2>Log in or sign up</h2><form id="auth"><input name="name" placeholder="Name (sign up only)" aria-label="Name"><input name="email" type="email" placeholder="Email" aria-label="Email" required><input name="password" type="password" placeholder="Password (6+)" aria-label="Password" required><button value="login">Log in</button><button value="signup">Sign up</button></form></section>
-<nav aria-label="Sections"><button data-go="live" aria-current="page">Live</button><button data-go="score">Scorecard</button><button data-go="play">Predict</button><button data-go="chat">Chat</button><button data-go="ask">Ask</button><button data-go="world">Matches</button></nav>
-<main>
-<section data-tab="live"><h2>Ball by ball</h2><ul id="feed" aria-live="polite"><li>Waiting for the first ball…</li></ul></section>
-<section data-tab="score"><h2>Batting</h2><table id="bat"></table><h2>Bowling</h2><table id="bowl"></table></section>
-<section data-tab="play"><h2 id="slot">Predict the next over</h2><p>How many runs? 10 points if right, 3 if close.</p><button data-b="0-5">0-5 runs</button> <button data-b="6-10">6-10 runs</button> <button data-b="11+">11+ runs</button><h2 style="margin-top:16px">Leaderboard</h2><ul id="board"></ul></section>
-<section data-tab="chat"><h2>Fan chat</h2><ul id="chat"></ul><form id="say"><input name="t" aria-label="Message" placeholder="Cheer for your team" maxlength="300" required><button>Send</button></form></section>
-<section data-tab="ask"><h2>Ask the match</h2><form id="ask"><input name="t" aria-label="Question" placeholder="Who is the top scorer?" required><button>Ask</button><button type="button" id="mic">Speak</button></form><p id="answer" aria-live="polite">Ask about the score, top scorer, bowling, fours, sixes, run rate or target.</p></section>
-<section data-tab="world"><h2>Real matches</h2><form id="find"><input name="t" aria-label="Team name or match link" placeholder="Team name, or paste a match link"><button>Search</button></form><p id="winfo"></p><ul id="wlist"></ul></section>
-</main>
-<dialog id="tour" aria-labelledby="th"><h2 id="th"></h2><p id="tp"></p><button id="next">Next</button> <button id="skip">Skip</button></dialog>
-
+.wrap{max-width:1120px;margin:auto;padding:0 16px}
+#top{position:sticky;top:0;z-index:5;background:#050c20;border-bottom:1px solid var(--line)}#top .wrap{display:flex;align-items:center;gap:10px;min-height:66px}
+.brand{font-size:1.8rem;margin-right:auto}.brand span{color:var(--gold)}
+#menu{display:flex;gap:4px;margin-right:auto}#menu button,#tabs button{background:none;border:0;color:var(--mute)}button[aria-current]{background:var(--blue)!important;color:#fff!important}
+#hero{background:linear-gradient(90deg,#060f26ee 30%,#060f2677),url(hero.jpg) center/cover,radial-gradient(circle at 85% 0,#8fb4ff88,transparent 40%),linear-gradient(160deg,#10286a,#07122e 65%,#12603c);padding:36px 0}
+#hero .wrap{display:grid;grid-template-columns:1fr 440px;gap:32px;align-items:center}h1{font-size:4rem}h1 span{display:block;color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+#score{font-size:5.5rem;color:var(--gold)}#over{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;min-height:36px}
+#over b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;font-size:.85rem}#over .four{background:var(--blue)}#over .six{background:#8b3fd1}#over .W{background:var(--red)}
+#net{background:var(--red);border-radius:5px;padding:2px 10px;font-weight:600}meter{width:100%}
+#features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px auto}#features button{background:var(--card);border-color:var(--line);text-align:left;padding:16px}#features small{display:block;color:var(--mute);font-weight:400}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}ul{list-style:none;margin:0;padding:0;max-height:520px;overflow:auto}
+li{background:#ffffff0b;border-left:4px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}li.out{border-color:var(--red);background:#d9303e26}
+table{width:100%;border-collapse:collapse}td,th{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
+form{display:flex;gap:8px;flex-wrap:wrap}form input{flex:1;min-width:150px}[data-b]{min-width:30%;min-height:80px;font-size:1.3rem}
+dialog{width:min(380px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px}dialog::backdrop{background:#000b}dialog form{flex-direction:column}
+#msg{position:fixed;bottom:84px;left:16px;right:16px;z-index:8;background:#000e;padding:12px;border-radius:10px;text-align:center}
+#veil{position:fixed;inset:0;z-index:9}#ring{position:fixed;border:3px solid var(--gold);border-radius:12px;box-shadow:0 0 0 9999px #000b;transition:all .3s}
+#tip{position:fixed;width:min(320px,92vw);background:#fff;color:#101a36;border-radius:14px;padding:16px}#tip .ghost{color:#101a36;border-color:#99a}
+#tabs{display:none}footer{color:var(--mute);text-align:center;padding:24px}
+@media(max-width:899px){#menu{display:none}#tabs{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;background:#050c20;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}#tabs button{flex:1;padding:4px 0;font-size:.8rem}
+#hero{padding:16px 0}#hero .wrap,.two{grid-template-columns:1fr}h1{font-size:2.4rem}#features{grid-template-columns:1fr 1fr}body{padding-bottom:80px}#register{display:none}}
+#art{width:min(320px,100%)}#now{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}#now .card strong{color:var(--gold)}
+</style></head><body>
+<header id="top"><div class="wrap"><div class="brand">Krikbuzz <span>Live</span></div><nav id="menu" aria-label="Sections"></nav><button id="login" class="ghost">Log in</button><button id="register" class="gold">Register</button></div></header>
+<div id="hero"><div class="wrap"><div><h1>Every ball.<span>Every moment.</span></h1><svg id="art" viewBox="0 0 320 110" role="img" aria-label="Cricket bat, ball and stumps"><path d="M10 90Q90 10 190 45" fill="none" stroke="#ffc62e" stroke-width="4" stroke-dasharray="4 10"/><circle cx="200" cy="50" r="17" fill="#d9303e"/><path d="M192 36q12 14 0 29" fill="none" stroke="#fff" stroke-width="2"/><g fill="#e8c792"><path d="M250 25h7v80h-7zM268 25h7v80h-7zM286 25h7v80h-7z"/><path d="M249 20h22v5h-22zM272 20h22v5h-22z"/><rect x="72" y="42" width="22" height="66" rx="7" transform="rotate(35 83 75)"/></g><rect x="99" y="17" width="9" height="34" rx="4" fill="#1668e3" transform="rotate(35 103 34)"/></svg><p>Live score, commentary, predictions and fan chat in one match centre.</p>
+<button class="gold" data-go="live">Watch live</button> <button class="ghost" id="help">How it works</button> <button class="ghost" id="share">Share score</button> <button class="ghost" id="alerts">Wicket alerts</button> <button class="ghost" id="install" hidden>Install app</button></div>
+<div class="card" id="board-card"><span id="net" role="status">Connecting</span> <strong id="team">Practice match</strong><div id="score">–</div><div id="meta"></div><div id="over" aria-label="This over"></div><div id="players"></div><div id="insight"></div><meter id="chance" min="0" max="100" aria-label="Chasing team win chance" hidden></meter></div></div></div>
+<section class="wrap" aria-labelledby="rh"><h2 id="rh" style="margin-top:20px">Real matches now</h2><div id="now" role="status">Loading real matches…</div></section>
+<div class="wrap" id="features"><button data-go="play"><span aria-hidden="true" style="font-size:2rem;display:block">🎯</span>Predict the over<small>Earn points and climb the table</small></button><button data-go="chat"><span aria-hidden="true" style="font-size:2rem;display:block">💬</span>Fan chat<small>Cheer with other fans</small></button><button data-go="ask"><span aria-hidden="true" style="font-size:2rem;display:block">🎙️</span>Ask the match<small>Type or speak a question</small></button><button data-go="world"><span aria-hidden="true" style="font-size:2rem;display:block">🌍</span>Real matches<small>Search current games</small></button></div>
+<main class="wrap">
+<section data-tab="live" class="card"><h2>Ball by ball</h2><ul id="feed" aria-live="polite"><li>Waiting for the first ball…</li></ul></section>
+<section data-tab="score" class="card"><h2>Batting</h2><table id="bat"></table><h2>Bowling</h2><table id="bowl"></table></section>
+<section data-tab="play" class="two"><div class="card"><h2 id="slot">Predict the next over</h2><p>How many runs will be scored? 10 points if right, 3 if close.</p><button data-b="0-5">0-5</button> <button data-b="6-10">6-10</button> <button data-b="11+">11+</button></div><div class="card"><h2>Leaderboard</h2><ul id="leaders"></ul></div></section>
+<section data-tab="chat" class="card"><h2>Fan chat</h2><ul id="chat"></ul><form id="say"><input name="t" aria-label="Message" placeholder="Cheer for your team" maxlength="300" required><button>Send</button></form></section>
+<section data-tab="ask" class="card"><h2>Ask the match</h2><form id="ask"><input name="t" aria-label="Question" placeholder="Who is the top scorer?" required><button>Ask</button><button type="button" id="mic">Speak</button></form><p id="answer" aria-live="polite">Ask about the score, top scorer, bowling, fours, sixes, run rate or target.</p></section>
+<section data-tab="world" class="card"><h2>Real matches</h2><form id="find"><input name="t" aria-label="Team name or match link" placeholder="Team name, or paste a match link"><button>Search</button></form><p id="winfo"></p><ul id="wlist"></ul></section>
+</main><footer>The demo match is simulated. Real match scores can be delayed.</footer>
+<nav id="tabs" aria-label="Sections"></nav><p id="msg" role="alert" hidden></p>
+<dialog id="auth" aria-labelledby="atitle"><h2 id="atitle"></h2><form id="aform"><input name="name" placeholder="Your name" aria-label="Name"><input name="email" type="email" placeholder="Email" aria-label="Email" required><input name="password" type="password" placeholder="Password (6 or more)" aria-label="Password" required><p id="aerr" role="alert"></p><button id="ago"></button><button type="button" class="ghost" id="aswitch"></button><button type="button" class="ghost" id="aclose">Close</button></form></dialog>
+<div id="veil" hidden><div id="ring"></div><div id="tip" role="dialog" aria-modal="true" aria-live="polite"><strong id="th"></strong><p id="tp"></p><button id="next"></button> <button class="ghost" id="skip">Skip</button></div></div>
 <script>
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)], API='/api/matches/demo';
 const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let token=store.get('token'), last=0, slot, ws, timer;
+const el=(tag,text='',cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
+const TABS=[['live','Live'],['score','Scorecard'],['play','Predict'],['chat','Chat'],['ask','Ask'],['world','Matches']];
+['menu','tabs'].forEach(id=>TABS.forEach(([k,label])=>{const b=el('button',label);b.dataset.go=k;$(id).append(b)}));
+let token=store.get('token'),last=0,slot,timer,mode='login',games,updated;
 const snap=store.get('snap')||{balls:[],card:{batting:[],bowling:[]},at:0};
-const el=(tag,text,cls)=>Object.assign(document.createElement(tag),{textContent:text,className:cls||''});
 const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('msg').hidden=true,3500)};
 const run=f=>f().catch(e=>say(e instanceof TypeError?'No connection. Try again.':e.message));
 async function api(url,body){
   const r=await fetch(url,{method:body?'POST':'GET',headers:{'content-type':'application/json',...(token&&{authorization:'Bearer '+token})},body:body&&JSON.stringify(body)});
-  const d=await r.json(); if(r.status===401&&token){token=null;store.set('token',null);account()} if(!r.ok)throw Error(d.error); return d;
+  const d=await r.json();if(r.status===401&&token){token=null;store.set('token',null);account()}if(!r.ok)throw Error(d.error);return d;
 }
-function account(){$('account').textContent=token?'Log out':'Log in'}
-const needLogin=()=>{if(!token){$('authbox').hidden=false;$('authbox').scrollIntoView({block:'center'});throw Error('Log in first')}};
-const tr=(cells,tag='td')=>{const r=el('tr','');r.append(...cells.map(c=>el(tag,c)));return r};
+// ---- login window ----
+function account(){$('login').textContent=token?'Log out':'Log in';$('register').hidden=!!token}
+function openAuth(m){mode=m;const s=m==='signup';$('atitle').textContent=s?'Create your account':'Log in';$('ago').textContent=s?'Register':'Log in';$('aswitch').textContent=s?'I already have an account':'New here? Register';
+  const n=$('aform').elements.name;n.hidden=!s;n.required=s;$('aerr').textContent='';if(!$('auth').open)$('auth').showModal()}
+const needLogin=()=>{if(!token){openAuth('login');throw Error('Log in first')}};
+$('login').onclick=()=>{if(!token)return openAuth('login');token=null;store.set('token',null);account();say('Logged out')};
+$('register').onclick=()=>openAuth('signup');$('aswitch').onclick=()=>openAuth(mode==='login'?'signup':'login');$('aclose').onclick=()=>$('auth').close();
+$('aform').onsubmit=async e=>{e.preventDefault();try{const d=await api('/api/auth/'+mode,Object.fromEntries(new FormData(e.target)));token=d.token;store.set('token',token);account();$('auth').close();e.target.reset();say('Welcome, '+d.user.name)}catch(err){$('aerr').textContent=err.message}};
+// ---- score, feed, scorecard ----
+const tr=(cells,tag='td')=>{const r=el('tr');r.append(...cells.map(c=>el(tag,c)));return r};
 function draw(){
-  const b=snap.balls.at(-1);
-  if(b){const s=b.score;$('team').textContent=s.team+', demo match';$('score').textContent=s.runs+'/'+s.wickets;
-    $('meta').textContent=`${s.overs} overs, run rate ${s.runRate}`+(s.target?`, target ${s.target}`:'');
-    $('over').replaceChildren(...snap.balls.filter(x=>x.game===b.game&&x.innings===b.innings&&x.over===b.over).map(x=>el('b',x.wicket?'W':x.extra?x.runs+x.extra:x.runs,x.wicket?'W':x.runs>=4?'big':'')));
-    $('feed').replaceChildren(...snap.balls.slice().reverse().map(x=>el('li',`${x.over-1}.${x.ball}  ${x.commentary}`,x.wicket?'out':'')));}
   $('bat').replaceChildren(tr(['Batter','R','B','4s','6s'],'th'),...snap.card.batting.map(p=>tr([p.name,p.runs,p.balls,p.fours,p.sixes])));
   $('bowl').replaceChildren(tr(['Bowler','Runs','Wickets'],'th'),...snap.card.bowling.map(p=>tr([p.name,p.runs,p.wickets])));
+  const b=snap.balls.at(-1);if(!b)return;const s=b.score,[o,x]=s.overs.split('.').map(Number),left=120-o*6-x;
+  $('team').textContent=s.team+', practice match';$('score').textContent=s.runs+'/'+s.wickets;
+  $('meta').textContent=`${s.overs} overs, run rate ${s.runRate}`+(s.target?`, target ${s.target}`:'');
+  $('players').textContent=`${b.batter} batting, ${b.bowler} bowling`;
+  $('over').replaceChildren(...snap.balls.filter(y=>y.game===b.game&&y.innings===b.innings&&y.over===b.over).map(y=>el('b',y.wicket?'W':y.extra?y.runs+y.extra:y.runs,y.wicket?'W':y.runs===4?'four':y.runs===6?'six':'')));
+  $('feed').replaceChildren(...snap.balls.slice().reverse().map(y=>el('li',`${y.over-1}.${y.ball}  ${y.commentary}`,y.wicket?'out':'')));
+  $('chance').hidden=!s.target;
+  if(!s.target){$('insight').textContent='Projected score: '+Math.round(s.runs+s.runRate*left/6);return}
+  const need=s.target-s.runs,p=need<=0?100:left<=0||s.wickets>=10?0:Math.round(100/(1+Math.exp((need*6/left-6-(10-s.wickets)*.35)/1.5)));
+  $('chance').value=p;$('insight').textContent=`Need ${Math.max(0,need)} from ${left} balls. Win chance (estimate): ${p}%`;
 }
 function save(){snap.at=Date.now();store.set('snap',snap)}
-async function refresh(){
-  const d=await api(API);slot=d.match.openOver;snap.card=d.scorecard;
-  $('slot').textContent=`Predict innings ${slot.innings}, over ${slot.over}`;draw();save();return d.match;
-}
-const board=async()=>{const d=(await api(API+'/leaderboard')).leaderboard;$('board').replaceChildren(...(d.length?d.map((u,i)=>el('li',`${i+1}. ${u.name}: ${u.points}`)):[el('li','No predictions yet. Be the first.')]))};
+async function refresh(){const d=await api(API);slot=d.match.openOver;snap.card=d.scorecard;$('slot').textContent=`Predict innings ${slot.innings}, over ${slot.over}`;draw();save();return d.match}
+const leaders=async()=>{const d=(await api(API+'/leaderboard')).leaderboard;$('leaders').replaceChildren(...(d.length?d.map((u,i)=>el('li',`${i+1}. ${u.name}: ${u.points}`)):[el('li','No predictions yet. Be the first.')]))};
 const chat=m=>{$('chat').append(el('li',m.name+': '+m.text));$('chat').scrollTop=1e9};
-const offline=()=>$('net').textContent=snap.at?'Offline. Showing the score saved at '+new Date(snap.at).toLocaleTimeString():'Offline. No saved score yet.';
+const offline=()=>$('net').textContent=snap.at?'Offline, saved '+new Date(snap.at).toLocaleTimeString():'Offline';
 function connect(){
-  ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws?matchId=demo&since=${last}`);
-  ws.onopen=()=>{$('net').textContent='Live';run(async()=>{await refresh();await board();const m=(await api(API+'/chat')).messages;$('chat').replaceChildren();m.forEach(chat)})};
+  const ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws?matchId=demo&since=${last}`);
+  ws.onopen=()=>{$('net').textContent='Live';run(async()=>{await refresh();await leaders();const m=(await api(API+'/chat')).messages;$('chat').replaceChildren();m.forEach(chat)})};
   ws.onclose=()=>{offline();setTimeout(connect,2000)};
   ws.onmessage=e=>{const m=JSON.parse(e.data);
     if(m.type==='ball'){if(m.seq<=last)return;last=m.seq;snap.balls=[...snap.balls,m].slice(-60);draw();save();if(m.seq%3===0||m.ball===6)run(refresh)}
-    if(m.type==='commentary'){const b=snap.balls.find(x=>x.seq===m.seq);if(b){b.commentary=m.text;draw()}}
+    if(m.type==='commentary'){const b=snap.balls.find(y=>y.seq===m.seq);if(b){b.commentary=m.text;draw()}}
     if(m.type==='summary')say(m.highlights.join('. '));
     if(m.type==='chat')chat(m);
-    if(m.type==='leaderboard')run(board);
-  };
+    if(m.type==='leaderboard')run(leaders)};
 }
-function tab(name){all('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==name);all('[data-go]').forEach(b=>b.dataset.go===name?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
-all('[data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
-$('account').onclick=()=>{if(token){token=null;store.set('token',null);account();say('Logged out')}else $('authbox').hidden=!$('authbox').hidden};
-$('auth').onsubmit=e=>{e.preventDefault();run(async()=>{const d=await api('/api/auth/'+e.submitter.value,Object.fromEntries(new FormData(e.target)));token=d.token;store.set('token',token);account();$('authbox').hidden=true;say('Welcome, '+d.user.name)})};
+// ---- real matches ----
+function list(query){const q=query.trim().toLowerCase(),link=q.startsWith('http'),hay=' '+q.split(/[^a-z0-9]+/).join(' ')+' ';
+  const found=games.filter(m=>!q||(link?m.teams?.every((t,i)=>[t,m.teamInfo?.[i]?.shortname].some(n=>n&&hay.includes(' '+n.toLowerCase()+' '))):[m.name,m.status,m.venue].join(' ').toLowerCase().includes(q)));
+  $('winfo').textContent='Updated '+new Date(updated).toLocaleTimeString();
+  $('wlist').replaceChildren(...(found.length?found.map(m=>{const li=el('li');li.append(el('strong',m.name),el('div',(m.score||[]).map(x=>`${x.inning}: ${x.r}/${x.w} (${x.o})`).join(' | ')),el('div',m.status));return li}):[el('li','No current match found. Try a team name.')]))}
+async function loadWorld(){$('winfo').textContent='Loading matches…';try{const d=await api('/api/world');games=d.matches;updated=d.updated;list($('find').elements.t.value)}catch(e){$('winfo').textContent=e.message}}
+$('find').onsubmit=e=>{e.preventDefault();run(loadWorld)};
+async function nowPlaying(){
+  try{const {matches}=await api('/api/world');
+    const live=m=>m.matchStarted&&!m.matchEnded?1:0;
+    $('now').replaceChildren(...matches.slice().sort((a,b)=>live(b)-live(a)).slice(0,6).map(m=>{const c=el('div','','card');
+      c.append(el('small',live(m)?'🔴 Live':m.matchEnded?'Finished':'Upcoming'),el('br'),el('strong',m.name),...(m.score||[]).map(x=>el('div',`${x.inning}: ${x.r}/${x.w} (${x.o})`)),el('div',m.status));return c}));
+    if(!matches.length)$('now').textContent='No current matches right now.';
+  }catch(e){$('now').textContent=e.message}
+}
+nowPlaying();setInterval(nowPlaying,5*60000);
+// ---- tabs and actions ----
+function tab(k){all('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==k);all('#menu [data-go],#tabs [data-go]').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+all('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;tab(k);if(k==='world')run(loadWorld);if(!b.closest('nav'))document.querySelector('main').scrollIntoView({behavior:'smooth'})});
 all('[data-b]').forEach(b=>b.onclick=()=>run(async()=>{needLogin();await refresh();await api(API+'/predictions',{innings:slot.innings,over:slot.over,bucket:b.dataset.b});say(`Saved ${b.dataset.b} for over ${slot.over}`)}));
-$('say').onsubmit=e=>{e.preventDefault();run(async()=>{needLogin();await api(API+'/chat',{text:e.target.t.value});e.target.reset()})};
-$('ask').onsubmit=e=>{e.preventDefault();run(async()=>{needLogin();$('answer').textContent=(await api(API+'/ask',{question:e.target.t.value})).answer})};
+$('say').onsubmit=e=>{e.preventDefault();run(async()=>{needLogin();await api(API+'/chat',{text:e.target.elements.t.value});e.target.reset()})};
+$('ask').onsubmit=e=>{e.preventDefault();run(async()=>{needLogin();$('answer').textContent=(await api(API+'/ask',{question:e.target.elements.t.value})).answer})};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;$('mic').hidden=!SR;
-$('mic').onclick=()=>{const r=new SR();r.lang='en-IN';r.onresult=e=>{$('ask').t.value=e.results[0][0].transcript;$('ask').requestSubmit()};r.onerror=()=>say('Could not hear you. Type the question instead.');r.start()};
-let prompt_;addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt_=e;$('install').hidden=false});
-$('install').onclick=()=>{prompt_.prompt();$('install').hidden=true};
-navigator.serviceWorker?.register('sw.js');
+$('mic').onclick=()=>{const r=new SR();r.lang='en-IN';r.onresult=e=>{$('ask').elements.t.value=e.results[0][0].transcript;$('ask').requestSubmit()};r.onerror=()=>say('Could not hear you. Type instead.');r.start()};
+$('share').onclick=()=>run(async()=>{const text=`${$('team').textContent} ${$('score').textContent}, ${$('meta').textContent} ${location.origin}`;if(navigator.share)await navigator.share({text}).catch(()=>{});else{await navigator.clipboard.writeText(text);say('Score copied')}});
 $('alerts').hidden=!('PushManager' in window);
-$('alerts').onclick=()=>run(async()=>{needLogin();
-  const reg=await navigator.serviceWorker.ready, old=await reg.pushManager.getSubscription();
+$('alerts').onclick=()=>run(async()=>{needLogin();const reg=await navigator.serviceWorker.ready,old=await reg.pushManager.getSubscription();
   if(old){await old.unsubscribe();return say('Wicket alerts off')}
   if(await Notification.requestPermission()!=='granted')return say('Allow notifications in browser settings');
-  const {key}=await api('/api/push/key');
-  const sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key});
-  await api('/api/push/subscribe',{sub});say('Wicket alerts on');});
-tab('live');account();draw();last=snap.balls.at(-1)?.seq||0;
+  const {key}=await api('/api/push/key');await api('/api/push/subscribe',{sub:await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})});say('Wicket alerts on')});
+let installer;addEventListener('beforeinstallprompt',e=>{e.preventDefault();installer=e;$('install').hidden=false});$('install').onclick=()=>{installer.prompt();$('install').hidden=true};
+// ---- guided tour: a spotlight that moves to each button ----
+const STEPS=[['#board-card','Live score','The score updates by itself, ball by ball.'],['#login','Log in here','Register or log in to predict, chat and ask.'],['[data-go=live]','Live','Tap here to read every ball.'],['[data-go=score]','Scorecard','Tap here to see batters and bowlers.'],['[data-go=play]','Predict','Guess the runs in the next over and earn points.'],['[data-go=chat]','Chat','Talk with other fans here.'],['[data-go=ask]','Ask','Type or speak a question about the match.'],['[data-go=world]','Matches','Search current real matches.']];
+let step=0;const visible=s=>all(s).find(e=>e.closest('#menu,#tabs')&&e.getClientRects().length)||all(s).find(e=>e.getClientRects().length);
+function place(){const [sel,title,text]=STEPS[step],t=visible(sel);t.scrollIntoView({block:'nearest'});const r=t.getBoundingClientRect(),tip=$('tip');
+  Object.assign($('ring').style,{left:r.left-6+'px',top:r.top-6+'px',width:r.width+12+'px',height:r.height+12+'px'});
+  $('th').textContent=`${title} (${step+1} of ${STEPS.length})`;$('tp').textContent=text;$('next').textContent=step===STEPS.length-1?'Finish':'Next';
+  const below=r.bottom+16,top=below+tip.offsetHeight<innerHeight?below:Math.max(8,r.top-tip.offsetHeight-16);
+  tip.style.top=top+'px';tip.style.left=Math.max(8,Math.min(r.left,innerWidth-tip.offsetWidth-8))+'px'}
+const startTour=()=>{step=0;scrollTo(0,0);$('veil').hidden=false;place();$('next').focus()},endTour=()=>{$('veil').hidden=true;store.set('tour2',1)};
+$('next').onclick=()=>{if(++step<STEPS.length)place();else endTour()};$('skip').onclick=endTour;$('help').onclick=startTour;
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('veil').hidden)endTour()});addEventListener('resize',()=>{if(!$('veil').hidden)place()});
+// ---- start ----
+navigator.serviceWorker?.register('sw.js');tab('live');account();draw();last=snap.balls.at(-1)?.seq||0;
+if(!store.get('tour2'))startTour();
 run(async()=>{try{const m=await refresh();if(last>m.lastSeq||m.lastSeq-last>60){last=Math.max(0,m.lastSeq-60);snap.balls=[]}}catch(e){offline();throw e}finally{connect()}});
-</script>
-<script>
-const baseDraw=draw;
-draw=function(){baseDraw();const b=snap.balls.at(-1);if(!b)return;const s=b.score,[o,x]=s.overs.split('.').map(Number),left=120-o*6-x;
-  $('chance').hidden=!s.target;
-  if(!s.target){$('insight').textContent='Projected score: '+Math.round(s.runs+s.runRate*left/6);return}
-  const need=s.target-s.runs;
-  const p=need<=0?100:left<=0||s.wickets>=10?0:Math.round(100/(1+Math.exp((need*6/left-6-(10-s.wickets)*.35)/1.5)));
-  $('chance').value=p;$('insight').textContent=`Need ${Math.max(0,need)} from ${left} balls. Win chance (estimate): ${p}%`;
-};draw();
-$('share').onclick=()=>run(async()=>{const text=`Krikbuzz Live demo: ${$('team').textContent} ${$('score').textContent}, ${$('meta').textContent} ${location.origin}`;
-  if(navigator.share)await navigator.share({text}).catch(()=>{});else{await navigator.clipboard.writeText(text);say('Score copied')}});
-let games=null,updated=0;
-function list(query){
-  const q=query.trim().toLowerCase(),link=q.startsWith('http'),hay=' '+q.split(/[^a-z0-9]+/).join(' ')+' ';
-  const found=games.filter(m=>!q||(link?m.teams?.every((t,i)=>[t,m.teamInfo?.[i]?.shortname].some(n=>n&&hay.includes(' '+n.toLowerCase()+' '))):[m.name,m.status,m.venue].join(' ').toLowerCase().includes(q)));
-  $('winfo').textContent=`Updated ${new Date(updated).toLocaleTimeString()}. Scores can be delayed.`;
-  $('wlist').replaceChildren(...(found.length?found.map(m=>{const li=el('li','');li.append(el('strong',m.name),el('div',(m.score||[]).map(x=>`${x.inning}: ${x.r}/${x.w} (${x.o})`).join(' | ')),el('div',m.status));return li}):[el('li','No current match found. Try a team name.')]));
-}
-async function loadWorld(query=''){$('winfo').textContent='Loading matches…';try{const d=await api('/api/world');games=d.matches;updated=d.updated;list(query)}catch(e){$('winfo').textContent=e.message}}
-document.querySelector('[data-go=world]').addEventListener('click',()=>run(()=>loadWorld($('find').t.value)));
-$('find').onsubmit=e=>{e.preventDefault();run(()=>loadWorld(e.target.t.value))};
-const steps=[['Welcome to Krikbuzz Live','A demo match plays all the time. The score updates by itself.'],['Follow the match','Live shows every ball. Scorecard shows batters and bowlers.'],['Play along','Sign up, then use Predict to guess the runs in the next over and climb the leaderboard.'],['Chat and ask','Cheer in Chat. In Ask, type or speak a question such as who is the top scorer.'],['Real matches','Open Matches to search current games by team, or paste a match link.']];
-let step=0;const show=()=>{[$('th').textContent,$('tp').textContent]=steps[step];$('next').textContent=step===steps.length-1?'Start watching':'Next'};
-const open=()=>{step=0;show();$('tour').showModal()};
-$('next').onclick=()=>{if(++step<steps.length)show();else $('tour').close()};
-$('skip').onclick=()=>$('tour').close();$('tour').onclose=()=>store.set('toured',1);$('help').onclick=open;
-if(!store.get('toured'))open();
-</script></html>
+</script></body></html>
