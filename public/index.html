@@ -1,52 +1,48 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Krikbuzz Live</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap');
-:root{color-scheme:dark;--bg:#060f26;--card:#0e1b3d;--line:#22356b;--ink:#eef3ff;--mute:#a7b5da;--blue:#1668e3;--gold:#ffc62e;--red:#d9303e}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif}
-h1,h2,.brand,#score{font-family:'Barlow Condensed',system-ui,sans-serif;line-height:1.05;margin:0}h2{font-size:1.6rem;margin-bottom:14px}
-button,input{font:inherit;min-height:44px;border-radius:10px;border:1px solid var(--line);padding:8px 16px;color:var(--ink);background:#09142f}
-button{cursor:pointer;background:var(--blue);border-color:var(--blue);font-weight:600}.gold{background:var(--gold);border-color:var(--gold);color:#141c33}.ghost{background:none;border-color:#ffffff55}
-:focus-visible{outline:3px solid var(--gold)}
-.wrap{max-width:1120px;margin:auto;padding:0 16px}
-#top{position:sticky;top:0;z-index:5;background:#050c20;border-bottom:1px solid var(--line)}#top .wrap{display:flex;align-items:center;gap:10px;min-height:66px}
-.brand{font-size:1.8rem;margin-right:auto}.brand span{color:var(--gold)}
-#menu{display:flex;gap:4px;margin-right:auto}#menu button,#tabs button{background:none;border:0;color:var(--mute)}button[aria-current]{background:var(--blue)!important;color:#fff!important}
-#hero{background:linear-gradient(90deg,#060f26ee 30%,#060f2677),url(hero.jpg) center/cover,radial-gradient(circle at 85% 0,#8fb4ff88,transparent 40%),linear-gradient(160deg,#10286a,#07122e 65%,#12603c);padding:36px 0}
-#hero .wrap{display:grid;grid-template-columns:1fr 440px;gap:32px;align-items:center}h1{font-size:4rem}h1 span{display:block;color:var(--gold)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-#score{font-size:5.5rem;color:var(--gold)}#over{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;min-height:36px}
-#over b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;font-size:.85rem}#over .four{background:var(--blue)}#over .six{background:#8b3fd1}#over .W{background:var(--red)}
-#net{background:var(--red);border-radius:5px;padding:2px 10px;font-weight:600}meter{width:100%}
-#features{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px auto}#features button{background:var(--card);border-color:var(--line);text-align:left;padding:16px}#features small{display:block;color:var(--mute);font-weight:400}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}ul{list-style:none;margin:0;padding:0;max-height:520px;overflow:auto}
-li{background:#ffffff0b;border-left:4px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px}li.out{border-color:var(--red);background:#d9303e26}
-table{width:100%;border-collapse:collapse}td,th{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}
-form{display:flex;gap:8px;flex-wrap:wrap}form input{flex:1;min-width:150px}[data-b]{min-width:30%;min-height:80px;font-size:1.3rem}
-dialog{width:min(380px,92vw);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px}dialog::backdrop{background:#000b}dialog form{flex-direction:column}
-#msg{position:fixed;bottom:84px;left:16px;right:16px;z-index:8;background:#000e;padding:12px;border-radius:10px;text-align:center}
-#veil{position:fixed;inset:0;z-index:9}#ring{position:fixed;border:3px solid var(--gold);border-radius:12px;box-shadow:0 0 0 9999px #000b;transition:all .3s}
-#tip{position:fixed;width:min(320px,92vw);background:#fff;color:#101a36;border-radius:14px;padding:16px}#tip .ghost{color:#101a36;border-color:#99a}
-#tabs{display:none}footer{color:var(--mute);text-align:center;padding:24px}
-@media(max-width:899px){#menu{display:none}#tabs{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;background:#050c20;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}#tabs button{flex:1;padding:4px 0;font-size:.8rem}
-#hero{padding:16px 0}#hero .wrap,.two{grid-template-columns:1fr}h1{font-size:2.4rem}#features{grid-template-columns:1fr 1fr}body{padding-bottom:80px}#register{display:none}}
-#art{width:min(320px,100%)}#now{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}#now .card strong{color:var(--gold)}
+body{margin:0;background:#eef2fb;color:#0d1a3a;font:15px/1.45 system-ui,sans-serif}
+button,input{font:inherit;min-height:42px;border-radius:10px;border:1px solid #cfd9f0;padding:7px 14px;background:#fff;color:#0d1a3a}
+button{cursor:pointer;background:#1668e3;border-color:#1668e3;color:#fff;font-weight:600}.ghost{background:#fff;color:#0d1a3a;border-color:#cfd9f0}.gold{background:#ffc62e;border-color:#ffc62e;color:#141c33}:focus-visible{outline:3px solid #f2a900}
+#side{position:fixed;inset:0 auto 0 0;width:200px;background:#0a1a44;color:#fff;padding:18px 12px}.brand{font-size:1.5rem;font-weight:800;margin-bottom:18px}.brand span{color:#4ea0ff;display:block;font-size:1.1rem}
+#menu{display:grid;gap:6px}#menu button,#tabs button{background:none;border:0;color:#c5d0ee;text-align:left}button[aria-current]{background:#1668e3!important;color:#fff!important}
+#page{margin-left:200px;padding:12px}#top{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:10px}
+h2{font-size:1.1rem;margin:0 0 10px}.card{background:#fff;border:1px solid #dbe3f5;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 4px 14px #1a2b5c12}
+#home{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:12px;align-items:start}
+#board-card{background:linear-gradient(#06113399,#061133cc),url(hero.jpg) center/cover,radial-gradient(circle at 8% 0,#cfe0ffaa,transparent 30%),radial-gradient(circle at 92% 0,#cfe0ffaa,transparent 30%),linear-gradient(#0b1e52 45%,#1c3a6e 60%,#1f8a4c 61%,#0f5c33);color:#fff;text-align:center;min-height:250px}
+.teams{display:grid;grid-template-columns:1fr 1fr;margin:8px 0}.badge{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:auto;font-weight:800;border:3px solid #fff;background:#1668e3}.teams>div+div .badge{background:#d98a00}.pts{font-size:2.4rem;font-weight:800}
+#net{background:#e02f3f;border-radius:6px;padding:2px 12px;font-weight:700}meter{width:100%}
+#over{display:flex;gap:12px;flex-wrap:wrap;min-height:46px}#over b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:#dbe8ff;font-size:1.1rem}#over .four{background:#bdeccb}#over .six{background:#e3d0fb}#over .W{background:#ffd0d5;color:#b3232f}
+#latest{background:#e9f1ff;border-radius:10px;padding:12px;font-weight:600;margin:0}
+[data-b]{width:32%;min-height:48px;background:#fff;color:#0d1a3a;border-color:#cfd9f0}[data-b]:hover,[data-b]:focus{background:#1668e3;color:#fff}
+ul{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}li{padding:8px 10px;border-bottom:1px solid #e3e9f7}li.out{color:#b3232f;font-weight:700}
+#leaders li:first-child{background:#e9f1ff;font-weight:700;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin-bottom:12px}td,th{padding:8px 4px;text-align:right;border-bottom:1px solid #e3e9f7}td:first-child,th:first-child{text-align:left}
+form{display:flex;gap:8px;flex-wrap:wrap}form input{flex:1;min-width:130px}#now{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+dialog{width:min(380px,92vw);border:0;border-radius:18px;padding:22px}dialog::backdrop{background:#000a}dialog form{flex-direction:column}
+#msg{position:fixed;bottom:84px;left:16px;right:16px;z-index:8;background:#000e;color:#fff;padding:12px;border-radius:10px;text-align:center}
+#veil{position:fixed;inset:0;z-index:9}#ring{position:fixed;border:3px solid #ffc62e;border-radius:12px;box-shadow:0 0 0 9999px #000b}#tip{position:fixed;width:min(320px,92vw);background:#fff;border-radius:14px;padding:16px}
+#tabs{display:none}
+@media(max-width:999px){#home{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:759px){#side{display:none}#page{margin:0;padding:10px 10px 86px}#tabs{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;background:#0a1a44;padding:6px 2px calc(6px + env(safe-area-inset-bottom))}#tabs button{flex:1;padding:4px 0;font-size:.75rem;text-align:center}}
 </style></head><body>
-<header id="top"><div class="wrap"><div class="brand">Krikbuzz <span>Live</span></div><nav id="menu" aria-label="Sections"></nav><button id="login" class="ghost">Log in</button><button id="register" class="gold">Register</button></div></header>
-<div id="hero"><div class="wrap"><div><h1>Every ball.<span>Every moment.</span></h1><svg id="art" viewBox="0 0 320 110" role="img" aria-label="Cricket bat, ball and stumps"><path d="M10 90Q90 10 190 45" fill="none" stroke="#ffc62e" stroke-width="4" stroke-dasharray="4 10"/><circle cx="200" cy="50" r="17" fill="#d9303e"/><path d="M192 36q12 14 0 29" fill="none" stroke="#fff" stroke-width="2"/><g fill="#e8c792"><path d="M250 25h7v80h-7zM268 25h7v80h-7zM286 25h7v80h-7z"/><path d="M249 20h22v5h-22zM272 20h22v5h-22z"/><rect x="72" y="42" width="22" height="66" rx="7" transform="rotate(35 83 75)"/></g><rect x="99" y="17" width="9" height="34" rx="4" fill="#1668e3" transform="rotate(35 103 34)"/></svg><p>Live score, commentary, predictions and fan chat in one match centre.</p>
-<button class="gold" data-go="live">Watch live</button> <button class="ghost" id="help">How it works</button> <button class="ghost" id="share">Share score</button> <button class="ghost" id="alerts">Wicket alerts</button> <button class="ghost" id="install" hidden>Install app</button></div>
-<div class="card" id="board-card"><span id="net" role="status">Connecting</span> <strong id="team">Practice match</strong><div id="score">–</div><div id="meta"></div><div id="over" aria-label="This over"></div><div id="players"></div><div id="insight"></div><meter id="chance" min="0" max="100" aria-label="Chasing team win chance" hidden></meter></div></div></div>
-<section class="wrap" aria-labelledby="rh"><h2 id="rh" style="margin-top:20px">Real matches now</h2><div id="now" role="status">Loading real matches…</div></section>
-<div class="wrap" id="features"><button data-go="play"><span aria-hidden="true" style="font-size:2rem;display:block">🎯</span>Predict the over<small>Earn points and climb the table</small></button><button data-go="chat"><span aria-hidden="true" style="font-size:2rem;display:block">💬</span>Fan chat<small>Cheer with other fans</small></button><button data-go="ask"><span aria-hidden="true" style="font-size:2rem;display:block">🎙️</span>Ask the match<small>Type or speak a question</small></button><button data-go="world"><span aria-hidden="true" style="font-size:2rem;display:block">🌍</span>Real matches<small>Search current games</small></button></div>
-<main class="wrap">
-<section data-tab="live" class="card"><h2>Ball by ball</h2><ul id="feed" aria-live="polite"><li>Waiting for the first ball…</li></ul></section>
+<aside id="side"><div class="brand">Krikbuzz<span>Live</span></div><nav id="menu" aria-label="Sections"></nav></aside>
+<div id="page"><header id="top"><button class="ghost" id="help">How it works</button><button class="ghost" id="share">Share score</button><button class="ghost" id="alerts">Wicket alerts</button><button class="ghost" id="install" hidden>Install app</button><button id="login" class="ghost">Log in</button><button id="register" class="gold">Register</button></header>
+<main>
+<div data-tab="home" id="home"><div>
+<section class="card" id="board-card" aria-label="Live score"><span id="net" role="status">Connecting</span><h2>Monsoon XI vs Desert XI</h2><div>Practice match (simulated)</div><div class="teams"><div><div class="badge">MX</div>Monsoon XI<div class="pts" id="s1">–</div></div><div><div class="badge">DX</div>Desert XI<div class="pts" id="s2">–</div></div></div><div id="meta"></div><div id="players"></div><div id="insight"></div><meter id="chance" min="0" max="100" aria-label="Chasing team win chance" hidden></meter><span hidden><span id="team"></span><span id="score"></span></span></section>
+<section class="card"><h2>Recent balls</h2><div id="over"></div></section>
+<section class="card"><h2>✨ AI commentary</h2><p id="latest" aria-live="polite">Waiting for the first ball…</p></section>
+<section class="card" id="predict"><h2 id="slot">Predict the next over</h2><button data-b="0-5">0-5 runs</button> <button data-b="6-10">6-10 runs</button> <button data-b="11+">11+ runs</button></section>
+<section class="card" id="askbox"><h2>Ask the match</h2><form id="ask"><input name="t" aria-label="Question" placeholder="Who is the top scorer?" required><button>Ask</button><button type="button" id="mic">Speak</button></form><p id="answer" aria-live="polite"></p></section>
+<section class="card"><h2>Ball by ball</h2><ul id="feed"></ul></section></div>
+<div><section class="card" id="boardbox"><h2>Leaderboard 🏆</h2><ul id="leaders"></ul></section>
+<section class="card" id="chatbox"><h2>Fan chat 💬</h2><ul id="chat"></ul><form id="say"><input name="t" aria-label="Message" placeholder="Type a message" maxlength="300" required><button>Send</button></form></section>
+<section class="card"><h2>Match summary</h2><p id="summary"></p><button class="ghost" data-go="score">View full scorecard</button></section></div></div>
 <section data-tab="score" class="card"><h2>Batting</h2><table id="bat"></table><h2>Bowling</h2><table id="bowl"></table></section>
-<section data-tab="play" class="two"><div class="card"><h2 id="slot">Predict the next over</h2><p>How many runs will be scored? 10 points if right, 3 if close.</p><button data-b="0-5">0-5</button> <button data-b="6-10">6-10</button> <button data-b="11+">11+</button></div><div class="card"><h2>Leaderboard</h2><ul id="leaders"></ul></div></section>
-<section data-tab="chat" class="card"><h2>Fan chat</h2><ul id="chat"></ul><form id="say"><input name="t" aria-label="Message" placeholder="Cheer for your team" maxlength="300" required><button>Send</button></form></section>
-<section data-tab="ask" class="card"><h2>Ask the match</h2><form id="ask"><input name="t" aria-label="Question" placeholder="Who is the top scorer?" required><button>Ask</button><button type="button" id="mic">Speak</button></form><p id="answer" aria-live="polite">Ask about the score, top scorer, bowling, fours, sixes, run rate or target.</p></section>
-<section data-tab="world" class="card"><h2>Real matches</h2><form id="find"><input name="t" aria-label="Team name or match link" placeholder="Team name, or paste a match link"><button>Search</button></form><p id="winfo"></p><ul id="wlist"></ul></section>
-</main><footer>The demo match is simulated. Real match scores can be delayed.</footer>
+<section data-tab="world" class="card"><h2>Real matches</h2><form id="find"><input name="t" aria-label="Team name or match link" placeholder="Team name, or paste a match link"><button>Search</button></form><p id="winfo"></p><ul id="wlist"></ul><h2>Current matches</h2><div id="now">Loading…</div></section>
+</main></div>
 <nav id="tabs" aria-label="Sections"></nav><p id="msg" role="alert" hidden></p>
 <dialog id="auth" aria-labelledby="atitle"><h2 id="atitle"></h2><form id="aform"><input name="name" placeholder="Your name" aria-label="Name"><input name="email" type="email" placeholder="Email" aria-label="Email" required><input name="password" type="password" placeholder="Password (6 or more)" aria-label="Password" required><p id="aerr" role="alert"></p><button id="ago"></button><button type="button" class="ghost" id="aswitch"></button><button type="button" class="ghost" id="aclose">Close</button></form></dialog>
 <div id="veil" hidden><div id="ring"></div><div id="tip" role="dialog" aria-modal="true" aria-live="polite"><strong id="th"></strong><p id="tp"></p><button id="next"></button> <button class="ghost" id="skip">Skip</button></div></div>
@@ -54,7 +50,7 @@ dialog{width:min(380px,92vw);background:var(--card);color:var(--ink);border:1px 
 const $=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)], API='/api/matches/demo';
 const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const el=(tag,text='',cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls});
-const TABS=[['live','Live'],['score','Scorecard'],['play','Predict'],['chat','Chat'],['ask','Ask'],['world','Matches']];
+const TABS=[['live','Home'],['world','Matches'],['score','Scorecard'],['board','Leaderboard'],['play','Predict'],['chat','Chat'],['ask','Ask']];
 ['menu','tabs'].forEach(id=>TABS.forEach(([k,label])=>{const b=el('button',label);b.dataset.go=k;$(id).append(b)}));
 let token=store.get('token'),last=0,slot,timer,mode='login',games,updated;
 const snap=store.get('snap')||{balls:[],card:{batting:[],bowling:[]},at:0};
@@ -121,8 +117,8 @@ async function nowPlaying(){
 }
 nowPlaying();setInterval(nowPlaying,5*60000);
 // ---- tabs and actions ----
-function tab(k){all('[data-tab]').forEach(s=>s.hidden=s.dataset.tab!==k);all('#menu [data-go],#tabs [data-go]').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
-all('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;tab(k);if(k==='world')run(loadWorld);if(!b.closest('nav'))document.querySelector('main').scrollIntoView({behavior:'smooth'})});
+function tab(k){const view=k==='score'||k==='world'?k:'home';all('[data-tab]').forEach(x=>x.hidden=x.dataset.tab!==view);all('#menu [data-go],#tabs [data-go]').forEach(b=>b.dataset.go===k?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))}
+all('[data-go]').forEach(b=>b.onclick=()=>{const k=b.dataset.go;tab(k);if(k==='world')run(loadWorld);const t={play:'predict',chat:'chatbox',ask:'askbox',board:'boardbox'}[k];if(t)$(t).scrollIntoView({behavior:'smooth'});else scrollTo(0,0)});
 all('[data-b]').forEach(b=>b.onclick=()=>run(async()=>{needLogin();await refresh();await api(API+'/predictions',{innings:slot.innings,over:slot.over,bucket:b.dataset.b});say(`Saved ${b.dataset.b} for over ${slot.over}`)}));
 $('say').onsubmit=e=>{e.preventDefault();run(async()=>{needLogin();await api(API+'/chat',{text:e.target.elements.t.value});e.target.reset()})};
 $('ask').onsubmit=e=>{e.preventDefault();run(async()=>{needLogin();$('answer').textContent=(await api(API+'/ask',{question:e.target.elements.t.value})).answer})};
@@ -150,4 +146,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('veil').hidden)endTour()}
 navigator.serviceWorker?.register('sw.js');tab('live');account();draw();last=snap.balls.at(-1)?.seq||0;
 if(!store.get('tour2'))startTour();
 run(async()=>{try{const m=await refresh();if(last>m.lastSeq||m.lastSeq-last>60){last=Math.max(0,m.lastSeq-60);snap.balls=[]}}catch(e){offline();throw e}finally{connect()}});
+const dashDraw=draw;
+draw=function(){dashDraw();const b=snap.balls.at(-1);if(!b)return;const s=b.score,now=`${s.runs}/${s.wickets} (${s.overs})`;
+  const one=b.innings===1?now:String(s.target-1),two=b.innings===2?now:'Yet to bat';
+  $('s1').textContent=one;$('s2').textContent=two;$('latest').textContent=`${b.over-1}.${b.ball}  ${b.commentary}`;
+  $('summary').textContent=`Monsoon XI: ${one}. Desert XI: ${two}.`;};draw();
 </script></body></html>
