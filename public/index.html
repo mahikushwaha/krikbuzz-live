@@ -49,6 +49,9 @@ img.photo{display:block;width:100%;height:240px;object-fit:cover;padding:0}
 @keyframes pulse{50%{opacity:.5}}@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.25)}}@keyframes sweep{to{left:140%}}
 @keyframes boom{0%{transform:scale(.2);opacity:0}20%{transform:scale(1.15);opacity:1}75%{opacity:1}100%{opacity:0}}@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#flash{display:none}}
+main{max-width:1150px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;align-content:start}
+main>[data-tab]{grid-column:1/-1;width:100%;max-width:none}
+@media(min-width:1000px){main>section[data-tab=home]:not(#board-card){grid-column:auto}#board-card{min-height:320px}.pts{font-size:3.2rem}}
 </style></head><body>
 <aside id="side"><div class="brand">Krikbuzz<span>Live</span></div><nav id="menu" aria-label="Sections"></nav></aside>
 <div id="page"><header id="top"><button class="ghost" id="help">How it works</button><button class="ghost" id="share">Share score</button><button class="ghost" id="alerts">Wicket alerts</button><button class="ghost" id="install" hidden>Install app</button><button id="login" class="ghost">Log in</button><button id="register" class="gold">Register</button></header>
@@ -240,4 +243,11 @@ draw=function(){flashDraw();const b=snap.balls.at(-1);if(!b||b.seq<=seen)return;
   if(!fresh||!kind)return;$('flash')?.remove();const d=el('div',kind[0]);d.id='flash';d.setAttribute('aria-hidden','true');d.style.color=kind[1];
   for(let i=0;i<30;i++){const p=el('i');p.style.setProperty('--x',(Math.random()-.5)*90+'vw');p.style.setProperty('--y',(Math.random()-.5)*90+'vh');d.append(p)}
   document.body.append(d);setTimeout(()=>d.remove(),1700)};
+</script><script>
+all('[data-go=games],main>[data-tab=games]').forEach(x=>x.remove());
+// show the newest AI-written line, not the instant backup line of the latest ball
+const aiDraw=draw;
+draw=function(){aiDraw();const a=[...snap.balls].reverse().find(x=>!x.commentary.startsWith(`${x.bowler} to ${x.batter}: `));
+  $('latest').textContent=a?`${a.over-1}.${a.ball}  ${a.commentary}`:'AI commentary is on its way…'};
+draw();
 </script></body></html>
