@@ -41,6 +41,14 @@ body{background:#070f2b;color:#eef3ff;color-scheme:dark}.card,dialog{background:
 #chart{display:flex;align-items:flex-end;gap:6px;height:150px}#chart div{flex:1;background:linear-gradient(#ffc62e,#e87b12);border-radius:6px 6px 0 0;text-align:center;color:#141c33;font-weight:700;min-height:20px}
 #bar{position:relative;height:30px;border-radius:15px;margin:12px 0;background:linear-gradient(90deg,#d9303e 0 20%,#e8a20c 20% 40%,#178a4a 40% 60%,#e8a20c 60% 80%,#d9303e 80%)}#dot{position:absolute;top:-4px;width:8px;height:38px;background:#fff;border-radius:4px}
 img.photo{display:block;width:100%;height:240px;object-fit:cover;padding:0}
+/* match-day energy */
+.pts{color:#ffc62e;text-shadow:0 0 18px #ffc62e88}#net{animation:pulse 1.4s infinite}#over b{animation:pop .4s}.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-2px);border-color:#4ea0ff}
+#board-card{position:relative;overflow:hidden}#board-card::after{content:"";position:absolute;inset:-50% auto -50% -40%;width:30%;background:linear-gradient(90deg,transparent,#ffffff22,transparent);transform:rotate(20deg);animation:sweep 6s infinite;pointer-events:none}
+#flash{position:fixed;inset:0;display:grid;place-items:center;z-index:7;pointer-events:none;font:900 clamp(3rem,14vw,9rem) system-ui;text-shadow:0 6px 30px #000;animation:boom 1.6s forwards}
+#flash i{position:absolute;top:50%;left:50%;width:12px;height:12px;border-radius:3px;background:currentColor;animation:fly 1.4s forwards}
+@keyframes pulse{50%{opacity:.5}}@keyframes pop{from{transform:scale(0)}70%{transform:scale(1.25)}}@keyframes sweep{to{left:140%}}
+@keyframes boom{0%{transform:scale(.2);opacity:0}20%{transform:scale(1.15);opacity:1}75%{opacity:1}100%{opacity:0}}@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(400deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#flash{display:none}}
 </style></head><body>
 <aside id="side"><div class="brand">Krikbuzz<span>Live</span></div><nav id="menu" aria-label="Sections"></nav></aside>
 <div id="page"><header id="top"><button class="ghost" id="help">How it works</button><button class="ghost" id="share">Share score</button><button class="ghost" id="alerts">Wicket alerts</button><button class="ghost" id="install" hidden>Install app</button><button id="login" class="ghost">Log in</button><button id="register" class="gold">Register</button></header>
@@ -224,7 +232,12 @@ let qi=0,right=0;
 function ask(){const [q,opts,a]=QUIZ[qi];$('q').textContent=q;$('opts').replaceChildren(...opts.map((o,i)=>{const b=el('button',o);b.onclick=()=>{if(i===a)right++;$('qsay').textContent=(i===a?'Correct!':'Answer: '+opts[a])+` Score ${right}/${qi+1}`;if(++qi===QUIZ.length){qi=0;right=0}ask()};return b}))}
 ask();
 </script><script>
-// photos from the public folder; a missing file simply shows nothing
-[['home','banner.jpg','Batter playing a shot'],['games','games.jpg','Cricket bat and ball'],['world','matches.jpg','Cricket stadium']].forEach(([page,src,alt])=>{
-  const i=el('img','','photo card');i.alt=alt;i.dataset.tab=page;i.hidden=page!=='home';i.onerror=()=>i.remove();i.src=src;main.append(i)});
+// big moment flash for live fours, sixes and wickets
+let seen=snap.balls.at(-1)?.seq||0;
+const flashDraw=draw;
+draw=function(){flashDraw();const b=snap.balls.at(-1);if(!b||b.seq<=seen)return;const fresh=b.seq===seen+1;seen=b.seq;
+  const kind=b.wicket?['WICKET!','#ff5565']:!b.extra&&b.runs===6?['SIX!','#c98bff']:!b.extra&&b.runs===4?['FOUR!','#3ee089']:null;
+  if(!fresh||!kind)return;$('flash')?.remove();const d=el('div',kind[0]);d.id='flash';d.setAttribute('aria-hidden','true');d.style.color=kind[1];
+  for(let i=0;i<30;i++){const p=el('i');p.style.setProperty('--x',(Math.random()-.5)*90+'vw');p.style.setProperty('--y',(Math.random()-.5)*90+'vh');d.append(p)}
+  document.body.append(d);setTimeout(()=>d.remove(),1700)};
 </script></body></html>
