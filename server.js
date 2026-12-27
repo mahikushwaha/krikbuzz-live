@@ -66,6 +66,7 @@ const fresh = (game, innings, target = null) =>
 let S = rows.at(-1)?.state ?? fresh(1, 1);
 let started = log.at(-1)?.over ?? 0;    // highest over that has begun
 const clients = new Set();
+let lastVisit = Date.now();
 const send = msg => { const m = JSON.stringify(msg); for (const c of clients) if (c.readyState === 1) c.send(m); };
 // ---------- G1: with REDIS_URL, one leader bowls and every instance fans out ----------
 const ID = crypto.randomUUID();
@@ -201,7 +202,6 @@ const tick = () => (queue = queue.then(bowlBall).catch(e => console.error(e)));
 })();
 
 // ---------- API ----------
-let lastVisit = Date.now();
 const app = express();
 app.use((req, res, next) => { if (req.path.startsWith('/api/') && req.path !== '/api/health') lastVisit = Date.now(); next(); });
 app.use(express.json({ limit: '10kb' }), express.static('public'));
